@@ -1,0 +1,164 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>광덕산 설경 파노라마 · 2026.12.11</title>
+<meta name="description" content="광덕산에서 담은 설경 파노라마 두 장. 사진을 좌우로 끌어서 둘러보세요.">
+<meta property="og:title" content="광덕산 설경 파노라마 · 2026.12.11">
+<meta property="og:description" content="각흘산, 그리고 상해봉·복주산 너머 대성산. 사진을 좌우로 끌어서 둘러보세요.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aurumgg.github.io/panorama/og.jpg">
+<style>.pano{position:relative;background:#0b0b0b;outline:none;user-select:none;-webkit-user-select:none}
+.pano-view{position:relative;height:clamp(240px,64vh,720px)}
+.pano-scroll{height:100%;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  overscroll-behavior-x:contain;touch-action:pan-x pan-y;cursor:grab}
+.pano-scroll::-webkit-scrollbar{display:none}
+.pano-scroll.drag{cursor:grabbing}
+.pano-scroll img{height:100%;width:auto;max-width:none;display:block;-webkit-user-drag:none;pointer-events:none}
+.pano-btn{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:64px;border:0;border-radius:6px;
+  background:rgba(0,0,0,.35);color:#fff;font-size:34px;line-height:1;cursor:pointer;opacity:.7}
+.pano-btn:hover{opacity:1;background:rgba(0,0,0,.55)}
+.pano-btn.l{left:10px}.pano-btn.r{right:10px}
+.pano-fs{position:absolute;right:10px;top:10px;width:38px;height:38px;border:0;border-radius:6px;background:rgba(0,0,0,.35);
+  color:#fff;font-size:20px;cursor:pointer;opacity:.7}
+.pano-fs:hover{opacity:1}
+.pano-hint{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);padding:7px 16px;border-radius:20px;
+  background:rgba(0,0,0,.5);color:#fff;font-size:14px;pointer-events:none;transition:opacity .6s;white-space:nowrap}
+.pano-hint.gone{opacity:0}
+.pano-map{display:flex;justify-content:center;padding:8px 0;line-height:0}
+.pano-mapin{position:relative;cursor:pointer;touch-action:none}
+.pano-mapin img{height:clamp(56px,9vw,96px);width:auto;max-width:calc(100vw - 24px);display:block;opacity:.6;-webkit-user-drag:none}
+.pano-win{position:absolute;top:0;bottom:0;border:2px solid #d9b25f;box-sizing:border-box;background:rgba(255,255,255,.08);pointer-events:none}
+.pano:fullscreen{width:100%;height:100%;display:flex;flex-direction:column;justify-content:center}
+.pano:-webkit-full-screen{width:100%;height:100%;display:flex;flex-direction:column;justify-content:center}
+.pano:fullscreen .pano-view{height:auto;flex:1 1 0;min-height:0}
+.pano:-webkit-full-screen .pano-view{height:auto;flex:1 1 0;min-height:0}
+@media (hover:none){.pano-btn{display:none}}
+
+
+body{margin:0;background:#121212;color:#ececec;font-family:'Malgun Gothic','Apple SD Gothic Neo',sans-serif;line-height:1.6}
+header{max-width:1400px;margin:auto;padding:28px 20px 8px}h1{margin:0;font-size:24px;color:#d9b25f}header p{margin:4px 0 0;color:#9a9a9a}
+section{max-width:1400px;margin:18px auto 34px}.cap{padding:10px 20px}.cap b{display:block;font-size:17px}.cap span{color:#9a9a9a;font-size:13px}
+.cap p{margin:4px 0 0;color:#d6d6d6;font-size:15px}
+</style></head><body><header><h1>광덕산 설경 파노라마 · 2026.12.11</h1>
+<p>사진을 좌우로 끌어서(휴대폰은 밀어서) 둘러보세요. 아래 띠를 누르면 그 자리로 바로 갑니다.</p></header>
+<section><div class="pano" data-img="IMG_20261211_170642-Pano.jpg" data-thumb="thumb_IMG_20261211_170642-Pano.jpg" data-title="각흘산 설경 파노라마"></div><div class="cap"><b>각흘산 설경 파노라마</b><span>2026.12.11 · 철원 광덕산</span><p>광덕산에서 바라본 각흘산의 설경. 해 질 무렵 구름이 능선을 넘나드는 사이로 눈 덮인 산줄기가 겹겹이 이어졌습니다. 여러 장을 이어 붙인 파노라마입니다.</p></div></section><section><div class="pano" data-img="IMG_20261211_171421-Pano.jpg" data-thumb="thumb_IMG_20261211_171421-Pano.jpg" data-title="상해봉과 복주산, 멀리 대성산"></div><div class="cap"><b>상해봉과 복주산, 멀리 대성산</b><span>2026.12.11 · 철원 광덕산</span><p>가까이는 사진을 찍은 광덕산 줄기의 상해봉과 건너편 복주산, 멀리는 대성산입니다. 상고대 숲 너머 골짜기가 구름 그림자 아래 푸른빛으로 가라앉았습니다.</p></div></section><script>// Drag / swipe panorama viewer.
+// Markup: <div class="pano" data-img="big.jpg" data-thumb="small.jpg" data-title="..."></div>
+// Mouse: drag (with a little momentum), arrow buttons, keyboard arrows. Touch: native swipe.
+// The strip below shows the whole panorama; tap or drag on it to jump.
+(function () {
+  function init(el) {
+    el.tabIndex = 0;
+    el.innerHTML =
+      '<div class="pano-view"><div class="pano-scroll"><img alt="" draggable="false"></div>' +
+      '<button class="pano-btn l" aria-label="왼쪽으로">&#8249;</button><button class="pano-btn r" aria-label="오른쪽으로">&#8250;</button>' +
+      '<div class="pano-hint">&#9664;&nbsp; 끌어서 둘러보기 &nbsp;&#9654;</div>' +
+      '<button class="pano-fs" aria-label="전체 화면" title="전체 화면">&#x26F6;</button></div>' +
+      '<div class="pano-map"><div class="pano-mapin"><img alt="" draggable="false"><div class="pano-win"></div></div></div>';
+    var sc = el.querySelector('.pano-scroll'), img = sc.querySelector('img');
+    var map = el.querySelector('.pano-mapin'), win = el.querySelector('.pano-win');
+    var hint = el.querySelector('.pano-hint'), fs = el.querySelector('.pano-fs');
+    img.alt = el.dataset.title || '';
+    img.src = el.dataset.img;
+    map.querySelector('img').src = el.dataset.thumb || el.dataset.img;
+
+    var touched = false, raf = 0;
+    function stopAuto() {
+      if (!touched) { touched = true; hint.classList.add('gone'); }
+      cancelAnimationFrame(raf);
+    }
+    function upd() {
+      var w = sc.scrollWidth || 1;
+      win.style.left = (sc.scrollLeft / w * 100) + '%';
+      win.style.width = (sc.clientWidth / w * 100) + '%';
+    }
+    sc.addEventListener('scroll', upd, { passive: true });
+    img.addEventListener('load', function () { upd(); startAuto(); });
+    window.addEventListener('resize', upd);
+
+    // mouse drag with momentum; touch and pen use the browser's own scrolling
+    var down = false, lastX = 0, lastT = 0, vel = 0;
+    sc.addEventListener('pointerdown', function (e) {
+      stopAuto();
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      down = true; lastX = e.clientX; lastT = performance.now(); vel = 0;
+      sc.setPointerCapture(e.pointerId); sc.classList.add('drag'); e.preventDefault();
+    });
+    sc.addEventListener('pointermove', function (e) {
+      if (!down) return;
+      var now = performance.now(), dx = e.clientX - lastX, dt = Math.max(now - lastT, 1);
+      sc.scrollLeft -= dx;
+      vel = 0.7 * (dx / dt) + 0.3 * vel;
+      lastX = e.clientX; lastT = now;
+    });
+    function release() {
+      if (!down) return;
+      down = false; sc.classList.remove('drag');
+      if (performance.now() - lastT > 90) return;      // the mouse had stopped: no glide
+      var v = Math.max(-3, Math.min(3, vel)), pos = sc.scrollLeft, lt = 0;   // px per ms, slows by time not frames
+      raf = requestAnimationFrame(function glide(t) {
+        var dt = lt ? Math.min(t - lt, 100) : 16; lt = t;
+        pos -= v * dt; sc.scrollLeft = pos; v *= Math.pow(0.995, dt);
+        if (Math.abs(v) > 0.05 && pos > 0 && pos < sc.scrollWidth - sc.clientWidth) raf = requestAnimationFrame(glide);
+      });
+    }
+    sc.addEventListener('pointerup', release);
+    sc.addEventListener('pointercancel', release);
+    sc.addEventListener('wheel', function (e) { if (Math.abs(e.deltaX) > 0) stopAuto(); }, { passive: true });
+
+    function by(f) { stopAuto(); sc.scrollBy({ left: f * sc.clientWidth, behavior: 'smooth' }); }
+    el.querySelector('.pano-btn.l').onclick = function () { by(-0.6); };
+    el.querySelector('.pano-btn.r').onclick = function () { by(0.6); };
+    el.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { by(-0.3); e.preventDefault(); }
+      if (e.key === 'ArrowRight') { by(0.3); e.preventDefault(); }
+    });
+
+    // overview strip: tap or drag to move the view there
+    var mdown = false;
+    function jump(e) {
+      var r = map.getBoundingClientRect(), f = (e.clientX - r.left) / r.width;
+      sc.scrollLeft = f * sc.scrollWidth - sc.clientWidth / 2;
+    }
+    map.addEventListener('pointerdown', function (e) { stopAuto(); mdown = true; map.setPointerCapture(e.pointerId); jump(e); });
+    map.addEventListener('pointermove', function (e) { if (mdown) jump(e); });
+    map.addEventListener('pointerup', function () { mdown = false; });
+    map.addEventListener('pointercancel', function () { mdown = false; });
+
+    // full screen where the browser allows it (not on iPhone)
+    if (!(document.fullscreenEnabled || document.webkitFullscreenEnabled)) fs.style.display = 'none';
+    fs.onclick = function () {
+      stopAuto();
+      var on = document.fullscreenElement || document.webkitFullscreenElement;
+      if (on) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+      else (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
+    };
+    document.addEventListener('fullscreenchange', function () { setTimeout(upd, 50); });
+
+    // until the reader touches it, drift slowly back and forth so it is clear the picture moves
+    var visible = false, pos = 0, dir = 1, wait = 0, last = 0;
+    function startAuto() {
+      if (touched || !visible || !img.complete) return;
+      cancelAnimationFrame(raf); last = 0; pos = sc.scrollLeft;
+      raf = requestAnimationFrame(function step(t) {
+        if (touched || !visible) return;
+        var dt = last ? Math.min((t - last) / 1000, 0.05) : 0; last = t;
+        var max = sc.scrollWidth - sc.clientWidth;
+        if (wait > 0) wait -= dt;
+        else {
+          pos += dir * 45 * dt;
+          if (pos >= max) { pos = max; dir = -1; wait = 1.5; }
+          if (pos <= 0) { pos = 0; dir = 1; wait = 1.5; }
+          sc.scrollLeft = pos;
+        }
+        raf = requestAnimationFrame(step);
+      });
+    }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        visible = es[0].isIntersecting;
+        if (visible) setTimeout(startAuto, 800); else cancelAnimationFrame(raf);
+      }, { threshold: 0.6 }).observe(el);
+    }
+  }
+  function all() { [].forEach.call(document.querySelectorAll('.pano'), init); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', all); else all();
+})();
+</script></body></html>
